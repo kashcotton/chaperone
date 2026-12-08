@@ -789,6 +789,7 @@ function openDeviceMenu(anchor, cfg) {
     h('p', { class: 'menu-label', text: `${possessive(cfg.memberName)} ${cfg.deviceLabel}${cfg.slotNo ? ` · No. ${cfg.slotNo}` : ''}` }),
     menuItem(st === 'waiting' ? 'Replace the link' : 'Make a new link', 'link', () => openRelink(cfg)),
     st === 'waiting' ? menuItem('Cancel the link', 'x-circle', () => cancelLink(cfg)) : null,
+    menuItem('Preview what they’ll see', 'eye', () => window.open(`/preview/${encodeURIComponent(cfg.id)}`, '_blank', 'noopener')),
     menuItem('Copy Proton key name', 'key', () => copyText(cfg.protonKeyName, 'Key name copied')),
     h('hr'),
     menuItem('Revoke', 'trash', () => revokeDevice(cfg), 'danger'),
@@ -1282,7 +1283,7 @@ $('add-form').addEventListener('submit', async (e) => {
           },
         });
     dlgAdd.close();
-    showInvite({ ...data.invite, memberName: data.memberName, deviceLabel: data.deviceLabel });
+    showInvite({ ...data.invite, configId: data.id, memberName: data.memberName, deviceLabel: data.deviceLabel });
     refresh().catch(() => {});
   } catch (err) {
     const fields = { memberName: 'add-member', deviceLabel: 'add-device', country: 'add-country', portForwarding: 'add-pf' };
@@ -1319,7 +1320,7 @@ $('relink-form').addEventListener('submit', async (e) => {
       body: linkOptions.relink.read(),
     });
     $('dlg-relink').close();
-    showInvite({ ...invite, memberName: relinkTarget.memberName, deviceLabel: relinkTarget.deviceLabel });
+    showInvite({ ...invite, configId: relinkTarget.id, memberName: relinkTarget.memberName, deviceLabel: relinkTarget.deviceLabel });
     refresh().catch(() => {});
   } catch (err) {
     formError(form, err.message);
@@ -1436,6 +1437,7 @@ function showInvite(inv) {
   $('invite-pin-box').hidden = !inv.pin;
   $('invite-pin').textContent = inv.pin ? inv.pin.replace(/^(\d{3})(\d{3})$/, '$1 $2') : '';
   $('invite-share').hidden = !(navigator.share && navigator.canShare?.({ text: 'x' }));
+  $('invite-preview').href = `/preview/${encodeURIComponent(inv.configId)}`;
   openDialog('dlg-invite');
   $('invite-copy').focus();
 }

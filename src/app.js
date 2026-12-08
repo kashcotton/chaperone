@@ -1369,6 +1369,57 @@ export function createApp(options = {}) {
     });
   });
 
+  app.get('/api/configs/:id/preview', requireAdmin, async (req, res) => {
+    if (!ID_RE.test(String(req.params.id))) return res.status(404).json({ error: 'That device no longer exists.' });
+    const row = db
+      .prepare(`
+        SELECT c.id, c.member_name, c.device_label, c.server_label, c.features_json, c.port_forwarding, c.status, c.encrypted_conf,
+          li.expires_at AS invite_expires_at, li.pin_hash IS NOT NULL AS invite_has_pin,
+          li.claimed_at AS invite_claimed_at, li.revoked_at AS invite_revoked_at
+        FROM configs c
+        LEFT JOIN invites li ON li.id = (SELECT i.id FROM invites i WHERE i.config_id = c.id ORDER BY i.created_at DESC LIMIT 1)
+        WHERE c.id = ?
+      `)
+      .get(req.params.id);
+    if (!row) return res.status(404).json({ error: 'That device no longer exists.' });
+    if (row.status !== 'active' || !row.encrypted_conf) {
+      return res.status(409).json({ error: 'This device was revoked, so there’s nothing to preview.' });
+    }
+
+    let configText;
+    try {
+      configText = decryptText(row.encrypted_conf, vaultKey, row.id);
+    } catch {
+      return res.status(500).json({ error: 'This device’s setup couldn’t be read.' });
+    }
+    const redacted = configText.replace(/^(\s*PrivateKey\s*=\s*).*$/gim, '$1hidden-in-preview');
+    configText = null;
+
+    const t = now();
+    const pending = row.invite_expires_at && !row.invite_claimed_at && !row.invite_revoked_at && row.invite_expires_at > t;
+    res.setHeader('Cache-Control', 'no-store');
+    res.json({
+      householdName: getSetting(db, 'household_name', 'Family VPN'),
+      invite: {
+        memberName: row.member_name,
+        deviceLabel: row.device_label,
+        requiresPin: pending ? Boolean(row.invite_has_pin) : false,
+        expiresAt: pending ? row.invite_expires_at : t + 24 * 60 * 60 * 1000,
+        portForwarding: Boolean(row.port_forwarding),
+      },
+      revealed: {
+        memberName: row.member_name,
+        deviceLabel: row.device_label,
+        serverLabel: row.server_label,
+        features: parseFeatures(row.features_json),
+        portForwarding: Boolean(row.port_forwarding),
+        filename: sanitizeFilename(getSetting(db, 'household_name', 'FamilyVPN').replace(/\s+/g, '')),
+        configText: redacted,
+        qrDataUrl: await QRCode.toDataURL(redacted, QR_STYLE),
+      },
+    });
+  });
+
   app.use(
     express.static(PUBLIC_DIR, {
       index: false,
@@ -1378,6 +1429,11 @@ export function createApp(options = {}) {
       },
     })
   );
+
+  app.get('/preview/:id', (_req, res) => {
+    res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, private');
+    res.sendFile(path.join(PUBLIC_DIR, 'claim.html'));
+  });
 
   app.get('/claim/:token', (_req, res) => {
     res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, private');

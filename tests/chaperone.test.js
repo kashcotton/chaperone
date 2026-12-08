@@ -407,3 +407,36 @@ test('port forwarding travels with the setup link', async () => {
     await close();
   }
 });
+
+test('admin preview shows the setup without using the link or revealing the key', async () => {
+  const { req, close, baseUrl } = await startServer();
+  try {
+    await setup(req);
+    const added = await req('/api/configs', {
+      method: 'POST',
+      auth: true,
+      body: { memberName: 'Mom', deviceLabel: 'iPhone', confText: SAMPLE_WG_CONF, generatePin: true },
+    });
+    const token = added.json.invite.url.split('/claim/')[1];
+
+    const anon = await req(`/api/configs/${added.json.id}/preview`);
+    assert.equal(anon.status, 401);
+
+    const preview = await req(`/api/configs/${added.json.id}/preview`, { auth: true });
+    assert.equal(preview.status, 200);
+    assert.equal(preview.json.invite.memberName, 'Mom');
+    assert.equal(preview.json.invite.requiresPin, true);
+    assert.ok(!preview.json.revealed.configText.includes('c3VwZXItc2VjcmV0'), 'private key is not in the preview');
+    assert.match(preview.json.revealed.configText, /PrivateKey = hidden-in-preview/);
+    assert.match(preview.json.revealed.configText, /Endpoint = 149\.22\.84\.1:51820/);
+
+    const page = await fetch(`${baseUrl}/preview/${added.json.id}`);
+    assert.equal(page.status, 200);
+
+    const still = await req(`/api/claim/${token}`);
+    assert.equal(still.status, 200);
+    assert.equal(still.json.valid, true, 'previewing does not use up the link');
+  } finally {
+    await close();
+  }
+});

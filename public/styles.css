@@ -2445,6 +2445,29 @@ form.sheet-body {
   }
 }
 
+.preview-banner {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 20px;
+  border-bottom: 1px solid var(--rule);
+  background: var(--panel);
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.preview-banner .tape {
+  flex: none;
+}
+
+.foot-start {
+  margin-right: auto;
+}
+
 .qr-slot {
   max-width: 280px;
   margin-top: 14px;

@@ -2,6 +2,8 @@
 
 const $ = (id) => document.getElementById(id);
 const token = (location.pathname.split('/claim/')[1] || '').split(/[/?#]/)[0];
+const previewId = location.pathname.startsWith('/preview/') ? location.pathname.slice('/preview/'.length).split(/[/?#]/)[0] : '';
+let previewData = null;
 const CLEAR_AFTER_MS = 10 * 60 * 1000;
 
 let preview = null;
@@ -100,37 +102,62 @@ function showInvalid(reason) {
   show('st-invalid');
 }
 
+function showPreviewScreen(data) {
+  preview = data;
+  $('preview-magnet').textContent = initials(data.memberName);
+  $('preview-magnet').classList.add(colorFor(data.memberName));
+  $('preview-title').textContent = `Hi ${data.memberName}`;
+  $('preview-sub').textContent = `Your VPN for your ${data.deviceLabel} is ready to set up. It takes about two minutes.`;
+  $('preview-expiry').textContent = `Expires ${relative(data.expiresAt)}`;
+  document.title = `${data.memberName}’s VPN setup`;
+
+  const target = targetOs(data.deviceLabel);
+  if (target && viewerIsPhone && !MOBILE.has(target)) {
+    $('device-note-text').textContent = `This is meant for your ${data.deviceLabel}. It’s easiest to open the link on the ${data.deviceLabel} itself.`;
+    $('device-note').hidden = false;
+  } else if (target && !viewerIsPhone && MOBILE.has(target)) {
+    $('device-note-text').textContent = `You’ll scan a code with your ${data.deviceLabel}, so have it with you.`;
+    $('device-note').hidden = false;
+  }
+
+  if (data.requiresPin) {
+    $('pin-field').hidden = false;
+    $('pin').required = !previewData;
+  }
+  show('st-preview');
+  (data.requiresPin && !previewData ? $('pin') : $('reveal-btn')).focus();
+}
+
+async function initPreview() {
+  $('preview-banner').hidden = false;
+  try {
+    const res = await fetch(`/api/configs/${encodeURIComponent(previewId)}/preview`, { cache: 'no-store', credentials: 'same-origin' });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      $('invalid-title').textContent = res.status === 401 ? 'Unlock Chaperone first' : 'Nothing to preview';
+      $('invalid-text').textContent = res.status === 401 ? 'Previews are only for the person running Chaperone. Unlock it in another tab, then reload this one.' : data.error || 'That device no longer exists.';
+      document.title = 'Preview';
+      return show('st-invalid');
+    }
+    previewData = data;
+    $('household').textContent = data.householdName;
+    $('preview-banner-text').textContent = `Preview of what ${data.invite.memberName} sees. Their link isn’t used, and the setup here has its key removed, so it won’t connect.`;
+    if (data.invite.requiresPin) $('pin').placeholder = 'They’d type the PIN here';
+    showPreviewScreen(data.invite);
+  } catch {
+    showInvalid('not_found');
+  }
+}
+
 async function init() {
+  if (previewId) return initPreview();
   if (!/^[A-Za-z0-9_-]{43}$/.test(token)) return showInvalid('not_found');
   try {
     const res = await fetch(`/api/claim/${encodeURIComponent(token)}`, { cache: 'no-store', credentials: 'omit' });
     const data = await res.json().catch(() => ({}));
     if (data.householdName) $('household').textContent = data.householdName;
     if (!res.ok || !data.valid) return showInvalid(data.reason || 'not_found');
-
-    preview = data;
-    $('preview-magnet').textContent = initials(data.memberName);
-    $('preview-magnet').classList.add(colorFor(data.memberName));
-    $('preview-title').textContent = `Hi ${data.memberName}`;
-    $('preview-sub').textContent = `Your VPN for your ${data.deviceLabel} is ready to set up. It takes about two minutes.`;
-    $('preview-expiry').textContent = `Expires ${relative(data.expiresAt)}`;
-    document.title = `${data.memberName}’s VPN setup`;
-
-    const target = targetOs(data.deviceLabel);
-    if (target && viewerIsPhone && !MOBILE.has(target)) {
-      $('device-note-text').textContent = `This is meant for your ${data.deviceLabel}. It’s easiest to open the link on the ${data.deviceLabel} itself.`;
-      $('device-note').hidden = false;
-    } else if (target && !viewerIsPhone && MOBILE.has(target)) {
-      $('device-note-text').textContent = `You’ll scan a code with your ${data.deviceLabel}, so have it with you.`;
-      $('device-note').hidden = false;
-    }
-
-    if (data.requiresPin) {
-      $('pin-field').hidden = false;
-      $('pin').required = true;
-    }
-    show('st-preview');
-    (data.requiresPin ? $('pin') : $('reveal-btn')).focus();
+    showPreviewScreen(data);
   } catch {
     showInvalid('not_found');
   }
@@ -147,6 +174,10 @@ $('reveal-form').addEventListener('submit', async (e) => {
   e.preventDefault();
   formError('');
   const btn = $('reveal-btn');
+  if (previewData) {
+    $('pin').value = '';
+    return reveal(previewData.revealed);
+  }
   if (preview?.requiresPin && !$('pin').value.trim()) {
     $('pin').setAttribute('aria-invalid', 'true');
     $('pin').focus();
@@ -586,7 +617,7 @@ function reveal(data) {
   clearAt = Date.now() + CLEAR_AFTER_MS;
   updateCountdown();
   tick = setInterval(updateCountdown, 1000);
-  window.addEventListener('beforeunload', warnBeforeLeave);
+  if (!previewData) window.addEventListener('beforeunload', warnBeforeLeave);
 }
 
 function updateCountdown() {
