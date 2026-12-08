@@ -65,9 +65,11 @@ That publishes it on `127.0.0.1:3080` only. The container runs read-only, with e
 
 ### Coolify
 
-1. Create a new resource from this Git repository and pick **Docker Compose** as the build pack. Use `docker-compose.yml`.
+Each push to `main` publishes a ready-made image to `ghcr.io/kashcotton/chaperone` for both Intel/AMD and ARM machines (like a Raspberry Pi). The compose file pulls that image, so Coolify never has to build anything.
+
+1. In Coolify, add a new resource and choose **Docker Compose Empty**, then paste in the contents of [`docker-compose.yml`](docker-compose.yml). Deploying from this Git repository with the **Docker Compose** build pack works too.
 2. Give the `chaperone` service a domain, like `https://vpn.example.com`. The compose file already tells Coolify the app listens on port 3080, and passes the domain through as `PUBLIC_URL`.
-3. Optionally set `VAULT_KEY` in the environment variables (generate one with `openssl rand -hex 32`). If you leave it empty, Chaperone makes one and keeps it in the data volume.
+3. Optionally set `VAULT_KEY` in the environment variables (generate one with `openssl rand -hex 32`). If you leave it empty, Chaperone makes one and keeps it in the data volume. Set `CHAPERONE_VERSION` to a version like `3.0.0` to pin a release instead of following `latest`.
 4. Deploy, then open the logs to find the setup code.
 
 Data lives in the `chaperone-data` volume. Include it in your Coolify backups.

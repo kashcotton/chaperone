@@ -1,6 +1,6 @@
 services:
   chaperone:
-    build: .
+    image: ghcr.io/kashcotton/chaperone:${CHAPERONE_VERSION:-latest}
     restart: unless-stopped
     expose:
       - "3080"
