@@ -14,7 +14,8 @@ You make a WireGuard file in your Proton account for each person and device, dro
 - **Limits per person.** Set a household default (one device each, out of the box) and raise it for anyone who needs more. Chaperone won't let you add a device past someone's limit, so nobody can take every slot.
 - **One-time setup links.** Send them by message, through the share sheet, or let someone scan a QR code in the same room. Add a PIN if you're texting it. Link previews in chat apps can't use up the link.
 - **A setup page that knows the device.** Opened on a phone, it offers a download. Opened on a computer for a phone, it shows a QR code to scan in WireGuard. The page wipes itself after ten minutes.
-- **Port forwarding.** If the WireGuard file has NAT-PMP switched on, the setup page explains how to keep a port open on Mac and Linux, and says plainly that the phone apps can't do it.
+- **Port forwarding.** If a device's setup has port forwarding on, the setup page explains that Proton picks the port, and offers a small helper for Mac, Linux and Windows that asks Proton for it, prints "Your port is …", keeps it open, and saves the number to a file. The helper keeps working after the setup page clears. Phones can't request a port, and the page says so.
+- **An advanced guide.** An optional section on the setup page covers connection details for routers, starting at boot, kill switches, a systemd service for the port helper, and troubleshooting.
 - **Revoking.** One click wipes the key from Chaperone and shows you the exact key name to delete in Proton. If the key was made through Proton sign-in, Chaperone deletes it in Proton too.
 - **Proton sign-in (beta, optional).** Sign in with your Proton account in Settings, and Chaperone asks Proton for a fresh key each time you add a device. You pick the country, NetShield, port forwarding and Moderate NAT in the same form. Uploading files keeps working either way.
 

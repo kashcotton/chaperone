@@ -2316,6 +2316,135 @@ form.sheet-body {
   color: var(--ink);
 }
 
+.extra h3 {
+  margin-top: 20px;
+  font-size: 16px;
+}
+
+.extra .fine {
+  margin-top: 6px;
+  color: var(--ink-3);
+  font-size: 13px;
+}
+
+.mini-steps {
+  display: grid;
+  gap: 14px;
+  margin-top: 14px;
+  counter-reset: ms;
+  color: var(--ink-2);
+  max-width: 62ch;
+}
+
+.mini-steps > li {
+  position: relative;
+  padding-left: 34px;
+  line-height: 1.5;
+  counter-increment: ms;
+}
+
+.mini-steps > li::before {
+  content: counter(ms);
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--on-ink);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.mini-steps strong,
+.bullets strong {
+  color: var(--ink);
+}
+
+.btn-inline {
+  display: flex;
+  width: max-content;
+  margin-top: 10px;
+}
+
+.bullets {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+  max-width: 62ch;
+  color: var(--ink-2);
+  line-height: 1.5;
+}
+
+.bullets > li {
+  position: relative;
+  padding-left: 18px;
+}
+
+.bullets > li::before {
+  content: '';
+  position: absolute;
+  top: 0.62em;
+  left: 2px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ink-3);
+}
+
+.extra-disclosure {
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px solid var(--rule);
+}
+
+.adv.extra {
+  margin-top: 0;
+  padding-top: 4px;
+  border-top: 0;
+}
+
+.adv code:not(.cmd) {
+  font-family: var(--mono);
+  font-size: 0.92em;
+}
+
+.kv {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 6px 16px;
+  margin-top: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--rule);
+  border-radius: var(--r);
+  background: var(--panel-2);
+  font-size: 14px;
+}
+
+.kv dt {
+  color: var(--ink-3);
+}
+
+.kv dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+@media (max-width: 520px) {
+  .kv {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+
+  .kv dd + dt {
+    margin-top: 8px;
+  }
+}
+
 .qr-slot {
   max-width: 280px;
   margin-top: 14px;
