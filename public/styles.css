@@ -1593,14 +1593,18 @@ form.sheet-body {
 }
 
 .howto li {
-  display: grid;
-  grid-template-columns: 24px 1fr;
-  gap: 10px;
+  position: relative;
+  min-height: 22px;
+  padding-left: 34px;
+  line-height: 1.5;
   counter-increment: h;
 }
 
 .howto li::before {
   content: counter(h);
+  position: absolute;
+  top: 0;
+  left: 0;
   display: grid;
   place-items: center;
   width: 22px;
@@ -1614,6 +1618,7 @@ form.sheet-body {
 
 .howto strong {
   color: var(--ink);
+  white-space: nowrap;
 }
 
 .chips {
