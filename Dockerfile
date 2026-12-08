@@ -1,4 +1,4 @@
-FROM node:24-alpine
+FROM node:26-alpine
 
 LABEL org.opencontainers.image.title="Chaperone" \
       org.opencontainers.image.description="Share your Proton VPN connections with your family, one device each." \
