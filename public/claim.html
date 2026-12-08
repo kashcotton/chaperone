@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <meta name="theme-color" content="#f3f4f1" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#15181b" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Your VPN setup</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/atkinson-hyperlegible-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/atkinson-hyperlegible-700-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/claim.js" defer></script>
+  </head>
+  <body>
+    <svg xmlns="http://www.w3.org/2000/svg" class="sr-only" aria-hidden="true">
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+      <symbol id="i-more" viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="18" cy="12" r="1.4" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13.5a4.5 4.5 0 0 0 6.4.4l2.8-2.8a4.5 4.5 0 0 0-6.4-6.4l-1.3 1.3"/><path d="M14 10.5a4.5 4.5 0 0 0-6.4-.4l-2.8 2.8a4.5 4.5 0 0 0 6.4 6.4l1.3-1.3"/></symbol>
+      <symbol id="i-qr" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2h-2zM18 18h2v2h-2zM14 18h.01M20 14h.01"/></symbol>
+      <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3.5v11M8 7.5l4-4 4 4"/><path d="M8 10.5H6.5a1.5 1.5 0 0 0-1.5 1.5v7a1.5 1.5 0 0 0 1.5 1.5h11a1.5 1.5 0 0 0 1.5-1.5v-7a1.5 1.5 0 0 0-1.5-1.5H16"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5.5 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v.5"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+      <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.7 2.7L16 9.7"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+      <symbol id="i-x-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.2 9.2l5.6 5.6M14.8 9.2l-5.6 5.6"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.8l7.2 2.9v5.6c0 4.6-3.1 8.5-7.2 9.9-4.1-1.4-7.2-5.3-7.2-9.9V5.7z"/><path d="M8.8 12l2.2 2.2 4.2-4.4"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></symbol>
+      <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2L19 4M16 7l2.5 2.5M13.8 9.2l2 2"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l.9 12.1A2 2 0 0 0 8.9 21h6.2a2 2 0 0 0 2-1.9L18 7M9 7V4.5A1.5 1.5 0 0 1 10.5 3h3A1.5 1.5 0 0 1 15 4.5V7"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></symbol>
+      <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 4.3L2.7 17.6a2 2 0 0 0 1.7 3h15.2a2 2 0 0 0 1.7-3L13.7 4.3a2 2 0 0 0-3.4 0z"/><path d="M12 9.5v4M12 17h.01"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.8h.01"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.5 18.5h3"/></symbol>
+      <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4.5" y="5" width="15" height="10.5" rx="1.6"/><path d="M2.5 19h19"/></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3L19.5 9"/><path d="M19.5 4v5h-5"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></symbol>
+      <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></symbol>
+      <symbol id="i-unlock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.2"/><path d="M8 11V8a4 4 0 0 1 7.6-1.8"/></symbol>
+      <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c.6 3.4 5.5 5.4 5.5 10.2A5.5 5.5 0 0 1 6.5 13c0-2.4 1.1-4 2.6-5.3.2 1.8 1 2.9 2.1 3.3C11 8.3 11.2 5.6 12 3z"/></symbol>
+      <symbol id="i-external" viewBox="0 0 24 24"><path d="M8 16l8.5-8.5M9.5 7.5h7v7"/></symbol>
+      <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+      <symbol id="i-signout" viewBox="0 0 24 24"><path d="M14 4h3.5A1.5 1.5 0 0 1 19 5.5v13a1.5 1.5 0 0 1-1.5 1.5H14"/><path d="M10 8l-4 4 4 4M6 12h10"/></symbol>
+      <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M6.5 8h11v3a5.5 5.5 0 0 1-11 0zM12 16.5V21"/></symbol>
+      <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 5.2a3.5 3.5 0 0 1 0 6.6M18.5 14.4a6.5 6.5 0 0 1 3 5.6"/></symbol>
+    </svg>
+
+    <header class="claim-top">
+      <span class="wordmark"><span class="magnet magnet-mark" aria-hidden="true"></span>Chaperone</span>
+      <span class="household-chip" id="household"></span>
+    </header>
+
+    <main class="claim-main">
+      <section class="panel claim-panel" id="st-loading" role="status">
+        <div class="claim-hero">
+          <span class="magnet magnet-mark magnet-wobble" aria-hidden="true"></span>
+          <p class="claim-sub">Checking your link…</p>
+        </div>
+      </section>
+
+      <section class="panel claim-panel" id="st-invalid" hidden>
+        <div class="claim-hero">
+          <h1 class="claim-title" id="invalid-title">This link can’t be used</h1>
+          <p class="claim-sub" id="invalid-text"></p>
+        </div>
+      </section>
+
+      <section class="panel claim-panel" id="st-preview" hidden>
+        <form id="reveal-form" novalidate>
+          <div class="claim-hero">
+            <span class="magnet" id="preview-magnet" aria-hidden="true"></span>
+            <h1 class="claim-title" id="preview-title">Hi there</h1>
+            <p class="claim-sub" id="preview-sub"></p>
+          </div>
+
+          <ul class="facts">
+            <li>
+              <svg class="icon"><use href="#i-flame" /></svg>
+              <div>
+                <p>It works once</p>
+                <p>When you open it, the link is destroyed so nobody else can use it.</p>
+              </div>
+            </li>
+            <li>
+              <svg class="icon"><use href="#i-phone" /></svg>
+              <div>
+                <p>It’s for one device</p>
+                <p>Copying it onto a second device makes them fight over the same connection, and both keep dropping.</p>
+              </div>
+            </li>
+            <li>
+              <svg class="icon"><use href="#i-clock" /></svg>
+              <div>
+                <p id="preview-expiry">Expires soon</p>
+                <p>Keep this page open until the VPN is on.</p>
+              </div>
+            </li>
+          </ul>
+
+          <p class="inline-note inline-note-strong" id="device-note" hidden><svg class="icon"><use href="#i-info" /></svg><span id="device-note-text"></span></p>
+
+          <div class="claim-actions">
+            <div class="field" id="pin-field" hidden>
+              <label for="pin">PIN</label>
+              <input id="pin" class="input input-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="12" spellcheck="false" placeholder="••••••" />
+              <span class="hint">The PIN you were told separately.</span>
+            </div>
+            <div class="form-error" role="alert" hidden></div>
+            <button type="submit" class="btn btn-ink btn-lg btn-full" id="reveal-btn">Open my setup</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel claim-panel" id="st-revealed" hidden>
+        <div class="status-strip" role="status">
+          <span class="grow">Link destroyed. This page is the only copy.</span>
+          <span class="tape" id="countdown"></span>
+          <button type="button" class="btn-link" id="clear-now">Clear now</button>
+        </div>
+
+        <div class="claim-hero">
+          <h1 class="claim-title" id="revealed-title">Let’s get you connected</h1>
+          <p class="claim-sub" id="revealed-sub"></p>
+        </div>
+
+        <div class="os-picker">
+          <div class="segmented" role="radiogroup" aria-label="Which device are you setting up?" id="os-picker">
+            <input type="radio" name="os" id="os-ios" value="ios" /><label for="os-ios">iPhone</label>
+            <input type="radio" name="os" id="os-android" value="android" /><label for="os-android">Android</label>
+            <input type="radio" name="os" id="os-macos" value="macos" /><label for="os-macos">Mac</label>
+            <input type="radio" name="os" id="os-windows" value="windows" /><label for="os-windows">Windows</label>
+            <input type="radio" name="os" id="os-linux" value="linux" /><label for="os-linux">Linux</label>
+          </div>
+        </div>
+
+        <div class="reveal-layout" id="reveal-layout">
+          <div class="qr-panel" id="qr-panel">
+            <div class="qr"><img id="qr" alt="WireGuard setup QR code" width="240" height="240" /></div>
+            <h2>Scan it in WireGuard</h2>
+            <p>Not with the camera app.</p>
+          </div>
+          <ol class="steps" id="steps"></ol>
+        </div>
+
+        <details class="disclosure" id="qr-disclosure" hidden>
+          <summary><svg class="icon"><use href="#i-chevron" /></svg>Setting up a different device? Show the QR code</summary>
+          <div class="qr-slot" id="qr-slot"></div>
+        </details>
+
+        <section class="extra" id="ports" hidden aria-labelledby="ports-title">
+          <h2 id="ports-title">Port forwarding</h2>
+          <div id="ports-body"></div>
+        </section>
+      </section>
+
+      <section class="panel claim-panel" id="st-cleared" hidden>
+        <div class="claim-hero">
+          <h1 class="claim-title">All cleared</h1>
+          <p class="claim-sub">Your setup was wiped from this page so nobody can see it again. If the VPN isn’t working yet, ask for a new link.</p>
+        </div>
+      </section>
+
+      <p class="fine claim-foot">Shared with you through Chaperone, which someone in your household runs. Chaperone is independent software and isn’t affiliated with Proton AG. Your connection runs on Proton VPN.</p>
+    </main>
+  </body>
+</html>

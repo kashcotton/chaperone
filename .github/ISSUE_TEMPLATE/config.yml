@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security problem
+    url: https://github.com/kashcotton/chaperone/security/advisories/new
+    about: Please report security problems privately, not as an issue.
+  - name: Problems with Proton VPN itself
+    url: https://proton.me/support
+    about: Chaperone isn't made by Proton. Account and plan questions go to Proton support.

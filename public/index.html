@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#f3f4f1" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#15181b" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Chaperone</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/atkinson-hyperlegible-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/atkinson-hyperlegible-700-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <svg xmlns="http://www.w3.org/2000/svg" class="sr-only" aria-hidden="true">
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+      <symbol id="i-more" viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="18" cy="12" r="1.4" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13.5a4.5 4.5 0 0 0 6.4.4l2.8-2.8a4.5 4.5 0 0 0-6.4-6.4l-1.3 1.3"/><path d="M14 10.5a4.5 4.5 0 0 0-6.4-.4l-2.8 2.8a4.5 4.5 0 0 0 6.4 6.4l1.3-1.3"/></symbol>
+      <symbol id="i-qr" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2h-2zM18 18h2v2h-2zM14 18h.01M20 14h.01"/></symbol>
+      <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3.5v11M8 7.5l4-4 4 4"/><path d="M8 10.5H6.5a1.5 1.5 0 0 0-1.5 1.5v7a1.5 1.5 0 0 0 1.5 1.5h11a1.5 1.5 0 0 0 1.5-1.5v-7a1.5 1.5 0 0 0-1.5-1.5H16"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5.5 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v.5"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+      <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.7 2.7L16 9.7"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+      <symbol id="i-x-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.2 9.2l5.6 5.6M14.8 9.2l-5.6 5.6"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.8l7.2 2.9v5.6c0 4.6-3.1 8.5-7.2 9.9-4.1-1.4-7.2-5.3-7.2-9.9V5.7z"/><path d="M8.8 12l2.2 2.2 4.2-4.4"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></symbol>
+      <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2L19 4M16 7l2.5 2.5M13.8 9.2l2 2"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l.9 12.1A2 2 0 0 0 8.9 21h6.2a2 2 0 0 0 2-1.9L18 7M9 7V4.5A1.5 1.5 0 0 1 10.5 3h3A1.5 1.5 0 0 1 15 4.5V7"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></symbol>
+      <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 4.3L2.7 17.6a2 2 0 0 0 1.7 3h15.2a2 2 0 0 0 1.7-3L13.7 4.3a2 2 0 0 0-3.4 0z"/><path d="M12 9.5v4M12 17h.01"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.8h.01"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.5 18.5h3"/></symbol>
+      <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4.5" y="5" width="15" height="10.5" rx="1.6"/><path d="M2.5 19h19"/></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3L19.5 9"/><path d="M19.5 4v5h-5"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></symbol>
+      <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></symbol>
+      <symbol id="i-unlock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.2"/><path d="M8 11V8a4 4 0 0 1 7.6-1.8"/></symbol>
+      <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c.6 3.4 5.5 5.4 5.5 10.2A5.5 5.5 0 0 1 6.5 13c0-2.4 1.1-4 2.6-5.3.2 1.8 1 2.9 2.1 3.3C11 8.3 11.2 5.6 12 3z"/></symbol>
+      <symbol id="i-external" viewBox="0 0 24 24"><path d="M8 16l8.5-8.5M9.5 7.5h7v7"/></symbol>
+      <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+      <symbol id="i-signout" viewBox="0 0 24 24"><path d="M14 4h3.5A1.5 1.5 0 0 1 19 5.5v13a1.5 1.5 0 0 1-1.5 1.5H14"/><path d="M10 8l-4 4 4 4M6 12h10"/></symbol>
+      <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M6.5 8h11v3a5.5 5.5 0 0 1-11 0zM12 16.5V21"/></symbol>
+      <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 5.2a3.5 3.5 0 0 1 0 6.6M18.5 14.4a6.5 6.5 0 0 1 3 5.6"/></symbol>
+    </svg>
+
+    <div id="view-loading" class="splash" role="status" aria-label="Loading Chaperone">
+      <span class="magnet magnet-mark magnet-wobble" aria-hidden="true"></span>
+    </div>
+
+    <main id="view-setup" class="auth" hidden>
+      <div class="auth-inner">
+        <p class="wordmark"><span class="magnet magnet-mark" aria-hidden="true"></span>Chaperone</p>
+        <h1 class="auth-title">Set up your household</h1>
+        <p class="auth-sub">Hand out your Proton VPN connections to family, one device at a time. Chaperone never sees your Proton login.</p>
+
+        <form id="setup-form" class="panel auth-panel" novalidate>
+          <div class="field">
+            <label for="setup-code">Setup code</label>
+            <input id="setup-code" name="setupCode" class="input mono" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX" required />
+            <span class="hint">Printed in the server log when Chaperone starts. On Docker or Coolify, check the container logs.</span>
+          </div>
+
+          <div class="field">
+            <label for="setup-household">Household name</label>
+            <input id="setup-household" name="householdName" class="input" type="text" value="Our family" maxlength="60" required />
+          </div>
+
+          <div class="field-pair">
+            <div class="field">
+              <label for="setup-slots">Connections on your plan</label>
+              <div class="stepper" data-stepper>
+                <button type="button" data-step="-1" aria-label="Fewer connections"><svg class="icon icon-sm"><use href="#i-minus" /></svg></button>
+                <input id="setup-slots" name="maxSlots" class="input tabular" type="number" inputmode="numeric" min="1" max="100" value="10" required />
+                <button type="button" data-step="1" aria-label="More connections"><svg class="icon icon-sm"><use href="#i-plus" /></svg></button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="setup-per-person">Devices per person</label>
+              <div class="stepper" data-stepper>
+                <button type="button" data-step="-1" aria-label="Fewer devices per person"><svg class="icon icon-sm"><use href="#i-minus" /></svg></button>
+                <input id="setup-per-person" class="input tabular" type="number" inputmode="numeric" min="1" max="100" value="1" required />
+                <button type="button" data-step="1" aria-label="More devices per person"><svg class="icon icon-sm"><use href="#i-plus" /></svg></button>
+              </div>
+            </div>
+          </div>
+          <p class="hint">Proton VPN Plus and Unlimited come with 10. One device each stops anyone hogging them, and you can give someone more later.</p>
+
+          <div class="field">
+            <label for="setup-pass">Admin passphrase</label>
+            <input id="setup-pass" name="passphrase" class="input" type="password" autocomplete="new-password" minlength="12" required aria-describedby="setup-reqs" />
+            <ul id="setup-reqs" class="reqs" aria-live="polite">
+              <li data-req="length"><span class="req-dot" aria-hidden="true"></span>12 or more characters</li>
+              <li data-req="varied"><span class="req-dot" aria-hidden="true"></span>Not one letter over and over</li>
+              <li data-req="match"><span class="req-dot" aria-hidden="true"></span>Both boxes match</li>
+            </ul>
+          </div>
+          <div class="field">
+            <label for="setup-pass2">Type it again</label>
+            <input id="setup-pass2" class="input" type="password" autocomplete="new-password" required />
+            <span class="hint">Not your Proton password. Three or four random words are easy to remember and hard to guess.</span>
+          </div>
+
+          <label class="check" for="setup-terms">
+            <input id="setup-terms" type="checkbox" required />
+            <span>I understand Chaperone is independent software, not made by or affiliated with Proton AG. My Proton account, and following Proton’s terms, are my responsibility.</span>
+          </label>
+
+          <div class="form-error" role="alert" hidden></div>
+          <button type="submit" class="btn btn-ink btn-lg btn-full">Create household</button>
+        </form>
+      </div>
+    </main>
+
+    <main id="view-login" class="auth" hidden>
+      <div class="auth-inner">
+        <p class="wordmark"><span class="magnet magnet-mark" aria-hidden="true"></span>Chaperone</p>
+        <h1 class="auth-title" id="login-title">Unlock</h1>
+
+        <form id="login-form" class="panel auth-panel" novalidate>
+          <p class="notice" id="login-notice" hidden><svg class="icon"><use href="#i-lock" /></svg><span id="login-notice-text"></span></p>
+          <div class="field">
+            <label for="login-pass">Admin passphrase</label>
+            <input id="login-pass" class="input" type="password" autocomplete="current-password" required autofocus />
+          </div>
+          <div class="form-error" role="alert" hidden></div>
+          <button type="submit" class="btn btn-ink btn-lg btn-full">Unlock</button>
+        </form>
+
+        <form id="code-form" class="panel auth-panel" novalidate hidden>
+          <div class="field">
+            <label for="login-code" id="code-label">6-digit code from your authenticator app</label>
+            <input id="login-code" class="input input-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*" placeholder="000000" required />
+          </div>
+          <div class="form-error" role="alert" hidden></div>
+          <button type="submit" class="btn btn-ink btn-lg btn-full">Check code</button>
+          <div class="auth-links">
+            <button type="button" class="btn-link" id="code-toggle">Use a recovery code instead</button>
+            <button type="button" class="btn-link" id="code-back">Start over</button>
+          </div>
+        </form>
+      </div>
+      <p class="fine auth-fine">Chaperone is independent and isn’t affiliated with Proton AG.</p>
+    </main>
+
+    <div id="view-app" hidden>
+      <header class="top">
+        <a href="/" class="wordmark"><span class="magnet magnet-mark" aria-hidden="true"></span>Chaperone</a>
+        <span class="top-space"></span>
+        <button type="button" class="btn btn-quiet" id="settings-btn"><svg class="icon"><use href="#i-gear" /></svg><span class="hide-sm">Settings</span></button>
+        <button type="button" class="btn btn-quiet" id="lock-btn"><svg class="icon"><use href="#i-lock" /></svg><span class="hide-sm">Lock</span></button>
+        <button type="button" class="btn btn-ink" id="add-btn"><svg class="icon"><use href="#i-plus" /></svg><span>Add<span class="hide-sm"> device</span></span></button>
+      </header>
+
+      <div class="board">
+        <main class="board-main">
+          <h1 class="household" id="household-name">Our family</h1>
+          <p class="household-sub" id="household-sub"></p>
+          <ol class="dots" id="dots" aria-label="Connections"></ol>
+
+          <section class="chart" id="chart" aria-label="Who has what"></section>
+
+          <section class="shelf" id="revoked-shelf" aria-labelledby="revoked-title" hidden>
+            <h2 class="shelf-title" id="revoked-title">Taken off the fridge</h2>
+            <p class="shelf-sub">Their keys are wiped from Chaperone. Once each key is deleted in Proton too, clear it from this list.</p>
+            <ul class="plain-list" id="revoked-list"></ul>
+          </section>
+        </main>
+
+        <aside class="rail" aria-label="Notes">
+          <section aria-labelledby="needs-title">
+            <h2 class="rail-title" id="needs-title">Needs you</h2>
+            <ul class="needs" id="needs-list"></ul>
+          </section>
+          <section aria-labelledby="recent-title">
+            <h2 class="rail-title" id="recent-title">Recent</h2>
+            <ul class="events" id="events-list"></ul>
+            <button type="button" class="btn-link" id="events-more" hidden>Show everything</button>
+          </section>
+        </aside>
+      </div>
+
+      <footer class="foot">
+        <p>Chaperone is independent software. It isn’t made by, endorsed by or affiliated with Proton AG. You’re responsible for your Proton account and for following Proton’s terms.</p>
+      </footer>
+    </div>
+
+    <div id="menu" class="menu" popover role="menu"></div>
+
+    <dialog id="dlg-add" class="sheet" aria-labelledby="add-title">
+      <form id="add-form" novalidate>
+        <div class="sheet-head">
+          <div>
+            <h2 class="sheet-title" id="add-title">Add a device</h2>
+            <p class="sheet-sub" id="add-sub">Bring a WireGuard file from your Proton account. It’s encrypted the moment it lands here.</p>
+          </div>
+          <button type="button" class="icon-btn" data-close aria-label="Close"><svg class="icon"><use href="#i-x" /></svg></button>
+        </div>
+        <div class="sheet-body">
+          <section class="sheet-section" id="source-section" hidden>
+            <div class="segmented" role="radiogroup" aria-label="Where the key comes from">
+              <input type="radio" name="add-source" id="src-proton" value="proton" /><label for="src-proton">Make it with Proton</label>
+              <input type="radio" name="add-source" id="src-file" value="file" checked /><label for="src-file">Upload a file</label>
+            </div>
+          </section>
+
+          <section class="sheet-section" id="proton-section" hidden>
+            <div id="proton-signed-out">
+              <p class="inline-note inline-note-flush"><svg class="icon"><use href="#i-info" /></svg><span>Sign in with Proton first. Chaperone keeps that sign-in in memory only.</span></p>
+              <div class="row-start"><button type="button" class="btn btn-line" id="add-proton-signin">Sign in with Proton</button></div>
+            </div>
+            <div id="proton-fields" hidden>
+              <div class="field">
+                <label for="add-country">Country</label>
+                <select id="add-country" class="input select">
+                  <option value="">Fastest available</option>
+                </select>
+              </div>
+              <div class="field">
+                <span class="label" id="netshield-label">NetShield</span>
+                <div class="segmented" role="radiogroup" aria-labelledby="netshield-label">
+                  <input type="radio" name="add-netshield" id="ns-0" value="0" /><label for="ns-0">Off</label>
+                  <input type="radio" name="add-netshield" id="ns-1" value="1" checked /><label for="ns-1">Malware</label>
+                  <input type="radio" name="add-netshield" id="ns-2" value="2" /><label for="ns-2">Malware + ads</label>
+                </div>
+              </div>
+              <div class="field">
+                <div class="switch-row">
+                  <div class="grow">
+                    <label class="switch-label" for="add-pf">Port forwarding</label>
+                    <p class="hint">Picks a P2P server. Handy for games and torrent apps on a computer.</p>
+                  </div>
+                  <input type="checkbox" class="switch" role="switch" id="add-pf" />
+                </div>
+              </div>
+              <div class="field">
+                <div class="switch-row">
+                  <div class="grow">
+                    <label class="switch-label" for="add-nat">Moderate NAT</label>
+                    <p class="hint">Helps some games and video calls. Can’t be on with port forwarding.</p>
+                  </div>
+                  <input type="checkbox" class="switch" role="switch" id="add-nat" />
+                </div>
+              </div>
+              <p class="hint" id="proton-key-hint">Chaperone asks Proton for a new key named after the person and device. Revoke it here and it’s deleted in Proton too.</p>
+            </div>
+          </section>
+
+          <section class="sheet-section" id="file-section">
+            <div class="drop" id="drop" tabindex="-1">
+              <svg class="icon icon-lg"><use href="#i-doc" /></svg>
+              <p class="drop-title">Drop the .conf file here</p>
+              <p class="drop-sub">or paste it with <kbd id="paste-key">Ctrl</kbd> <kbd>V</kbd></p>
+              <div class="drop-actions">
+                <button type="button" class="btn btn-ink" id="choose-file">Choose file</button>
+                <button type="button" class="btn btn-line" id="paste-btn">Paste text</button>
+              </div>
+              <input id="file-input" type="file" accept=".conf,.txt,text/plain" class="sr-only" tabindex="-1" />
+            </div>
+            <div class="file-card" id="file-card" hidden>
+              <svg class="icon file-tick"><use href="#i-check" /></svg>
+              <div class="grow">
+                <p class="file-title" id="file-title">WireGuard file</p>
+                <p class="file-sub" id="file-sub"></p>
+              </div>
+              <button type="button" class="btn-link" id="file-replace">Use a different file</button>
+            </div>
+            <p class="inline-note" id="file-warning" hidden><svg class="icon"><use href="#i-alert" /></svg><span id="file-warning-text"></span></p>
+            <div class="field" id="paste-field" hidden>
+              <label for="conf-text">WireGuard config</label>
+              <textarea id="conf-text" class="textarea" spellcheck="false" autocomplete="off" placeholder="[Interface]&#10;PrivateKey = …&#10;&#10;[Peer]&#10;PublicKey = …&#10;Endpoint = …"></textarea>
+            </div>
+            <details class="disclosure">
+              <summary><svg class="icon"><use href="#i-chevron" /></svg>Where do I get this file?</summary>
+              <ol class="howto">
+                <li>Sign in at <a href="https://account.protonvpn.com/u/0/vpn/WireGuard" target="_blank" rel="noopener noreferrer">account.protonvpn.com</a> and open <strong>Downloads</strong>, then <strong>WireGuard configuration</strong>.</li>
+                <li>Name it after the person and device, like <strong>Mom-iPhone</strong>. Chaperone reads that name to fill in the form for you.</li>
+                <li>Pick the platform and a server. Want port forwarding? Choose a server marked P2P and switch on <strong>NAT-PMP (Port Forwarding)</strong>.</li>
+                <li>Click <strong>Create</strong>, download it, drop it here, then delete it from your Downloads folder.</li>
+              </ol>
+            </details>
+          </section>
+
+          <section class="sheet-section">
+            <h3 class="section-title">Who it’s for</h3>
+            <div class="field-pair">
+              <div class="field">
+                <label for="add-member">Name</label>
+                <input id="add-member" class="input" type="text" maxlength="60" autocomplete="off" list="people-list" placeholder="Mom" required />
+                <datalist id="people-list"></datalist>
+              </div>
+              <div class="field">
+                <label for="add-device">Device</label>
+                <input id="add-device" class="input" type="text" maxlength="60" autocomplete="off" placeholder="iPhone" required />
+              </div>
+            </div>
+            <p class="inline-note" id="person-note" hidden><svg class="icon"><use href="#i-info" /></svg><span id="person-note-text"></span></p>
+            <div class="chips" id="device-chips" aria-label="Common devices">
+              <button type="button" class="chip" data-device="iPhone">iPhone</button>
+              <button type="button" class="chip" data-device="iPad">iPad</button>
+              <button type="button" class="chip" data-device="Android">Android</button>
+              <button type="button" class="chip" data-device="Mac">Mac</button>
+              <button type="button" class="chip" data-device="Windows PC">Windows PC</button>
+              <button type="button" class="chip" data-device="Linux">Linux</button>
+            </div>
+          </section>
+
+          <section class="sheet-section" data-link-options="add"></section>
+
+          <section class="sheet-section" id="manual-section">
+            <details class="disclosure">
+              <summary><svg class="icon"><use href="#i-chevron" /></svg>Key name and server</summary>
+              <div class="field-pair field-gap">
+                <div class="field">
+                  <label for="add-keyname">Key name in Proton</label>
+                  <input id="add-keyname" class="input" type="text" maxlength="80" autocomplete="off" placeholder="Read from the file" />
+                </div>
+                <div class="field">
+                  <label for="add-server">Server</label>
+                  <input id="add-server" class="input" type="text" maxlength="60" autocomplete="off" placeholder="Read from the file" />
+                </div>
+              </div>
+              <p class="hint">The key name is how you’ll find this key in Proton when it’s time to delete it.</p>
+            </details>
+          </section>
+
+          <div class="form-error" role="alert" hidden></div>
+        </div>
+        <div class="sheet-foot">
+          <button type="button" class="btn btn-line" data-close>Cancel</button>
+          <button type="submit" class="btn btn-ink" id="add-submit"><svg class="icon"><use href="#i-link" /></svg>Make setup link</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="dlg-relink" class="sheet" aria-labelledby="relink-title">
+      <form id="relink-form" novalidate>
+        <div class="sheet-head">
+          <div>
+            <h2 class="sheet-title" id="relink-title">New setup link</h2>
+            <p class="sheet-sub" id="relink-sub"></p>
+          </div>
+          <button type="button" class="icon-btn" data-close aria-label="Close"><svg class="icon"><use href="#i-x" /></svg></button>
+        </div>
+        <div class="sheet-body">
+          <section class="sheet-section" data-link-options="relink"></section>
+          <p class="inline-note"><svg class="icon"><use href="#i-info" /></svg><span>Any unused link for this device stops working.</span></p>
+          <div class="form-error" role="alert" hidden></div>
+        </div>
+        <div class="sheet-foot">
+          <button type="button" class="btn btn-line" data-close>Cancel</button>
+          <button type="submit" class="btn btn-ink"><svg class="icon"><use href="#i-link" /></svg>Make link</button>
+        </div>
+      </form>
+    </dialog>
+
+    <template id="tpl-link-options">
+      <h3 class="section-title">The link</h3>
+      <div class="field">
+        <span class="label" data-ref="expiry-label">Stops working after</span>
+        <div class="segmented" role="radiogroup" data-ref="expiry">
+          <input type="radio" value="1" /><label>1 hour</label>
+          <input type="radio" value="24" checked /><label>1 day</label>
+          <input type="radio" value="72" /><label>3 days</label>
+          <input type="radio" value="168" /><label>1 week</label>
+        </div>
+      </div>
+      <div class="field">
+        <div class="switch-row">
+          <div class="grow">
+            <label class="switch-label" data-ref="pin-label">Ask for a PIN</label>
+            <p class="hint">Worth it if you’re texting the link. Tell them the PIN some other way, like out loud.</p>
+          </div>
+          <input type="checkbox" class="switch" role="switch" data-ref="pin-toggle" />
+        </div>
+        <div class="pin-row" data-ref="pin-row" hidden>
+          <input type="text" class="input mono" inputmode="numeric" maxlength="12" autocomplete="off" spellcheck="false" aria-label="PIN" data-ref="pin" />
+          <button type="button" class="btn-link" data-ref="pin-new"><svg class="icon"><use href="#i-refresh" /></svg>Another PIN</button>
+        </div>
+      </div>
+    </template>
+
+    <dialog id="dlg-invite" class="sheet sheet-wide" aria-labelledby="invite-title">
+      <div class="sheet-head">
+        <div>
+          <h2 class="sheet-title" id="invite-title">Link ready</h2>
+          <p class="sheet-sub" id="invite-sub"></p>
+        </div>
+      </div>
+      <div class="sheet-body">
+        <div class="invite-grid">
+          <figure class="qr-figure">
+            <div class="qr"><img id="invite-qr" alt="QR code of the setup link" width="200" height="200" /></div>
+            <figcaption>Same room? They can scan this with their phone camera.</figcaption>
+          </figure>
+          <div>
+            <h3 class="section-title">Or send it</h3>
+            <p class="link-field" id="invite-url"></p>
+            <div class="actions">
+              <button type="button" class="btn btn-ink" id="invite-share" hidden><svg class="icon"><use href="#i-share" /></svg>Share</button>
+              <button type="button" class="btn btn-line" id="invite-copy"><svg class="icon"><use href="#i-copy" /></svg>Copy link</button>
+              <button type="button" class="btn btn-line" id="invite-copy-msg"><svg class="icon"><use href="#i-doc" /></svg>Copy a message</button>
+            </div>
+            <div class="pin-card" id="invite-pin-box" hidden>
+              <p>PIN to tell them separately</p>
+              <p class="pin-digits" id="invite-pin"></p>
+            </div>
+            <p class="inline-note inline-note-strong"><svg class="icon"><use href="#i-flame" /></svg><span>You’ll only see this once. The link dies after it’s opened, or <span id="invite-exp"></span> if nobody opens it.</span></p>
+          </div>
+        </div>
+      </div>
+      <div class="sheet-foot">
+        <button type="button" class="btn btn-ink" data-close>Done</button>
+      </div>
+    </dialog>
+
+    <dialog id="dlg-limit" class="sheet sheet-narrow" aria-labelledby="limit-title">
+      <form id="limit-form" novalidate>
+        <div class="sheet-head">
+          <div>
+            <h2 class="sheet-title" id="limit-title">Device limit</h2>
+            <p class="sheet-sub" id="limit-sub"></p>
+          </div>
+          <button type="button" class="icon-btn" data-close aria-label="Close"><svg class="icon"><use href="#i-x" /></svg></button>
+        </div>
+        <div class="sheet-body">
+          <label class="check" for="limit-default">
+            <input id="limit-default" type="checkbox" />
+            <span id="limit-default-text">Use the household default</span>
+          </label>
+          <div class="field" id="limit-field">
+            <label for="limit-value">Devices they can have at once</label>
+            <div class="stepper" data-stepper>
+              <button type="button" data-step="-1" aria-label="One fewer"><svg class="icon icon-sm"><use href="#i-minus" /></svg></button>
+              <input id="limit-value" class="input tabular" type="number" inputmode="numeric" min="1" max="100" value="1" />
+              <button type="button" data-step="1" aria-label="One more"><svg class="icon icon-sm"><use href="#i-plus" /></svg></button>
+            </div>
+          </div>
+          <p class="hint" id="limit-hint">Each device needs its own key from Proton, and each key uses one of your household’s connections while it’s on.</p>
+          <div class="form-error" role="alert" hidden></div>
+        </div>
+        <div class="sheet-foot">
+          <button type="button" class="btn btn-line" data-close>Cancel</button>
+          <button type="submit" class="btn btn-ink">Save</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="dlg-confirm" class="alert" aria-labelledby="confirm-title" aria-describedby="confirm-text">
+      <h2 class="alert-title" id="confirm-title"></h2>
+      <p class="alert-text" id="confirm-text"></p>
+      <div class="alert-actions">
+        <button type="button" class="btn btn-line" id="confirm-cancel">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirm-ok">Confirm</button>
+      </div>
+    </dialog>
+
+    <dialog id="dlg-revoked" class="alert" aria-labelledby="revoked-dlg-title">
+      <h2 class="alert-title" id="revoked-dlg-title">Now delete it in Proton</h2>
+      <p class="alert-text">The key is gone from Chaperone, but the device can keep connecting until you delete this key in your Proton account.</p>
+      <button type="button" class="key-name" id="revoked-key" title="Copy key name"><span id="revoked-key-text"></span><svg class="icon icon-sm"><use href="#i-copy" /></svg></button>
+      <div class="alert-actions">
+        <button type="button" class="btn btn-line" data-close>Later</button>
+        <a class="btn btn-ink" id="revoked-proton" href="https://account.protonvpn.com/u/0/vpn/WireGuard" target="_blank" rel="noopener noreferrer">Open Proton<svg class="icon"><use href="#i-external" /></svg></a>
+      </div>
+    </dialog>
+
+    <dialog id="dlg-settings" class="sheet" aria-labelledby="settings-title">
+      <div class="sheet-head">
+        <h2 class="sheet-title" id="settings-title">Settings</h2>
+        <button type="button" class="icon-btn" data-close aria-label="Close"><svg class="icon"><use href="#i-x" /></svg></button>
+      </div>
+      <div class="sheet-body">
+        <form id="household-form" class="sheet-section" novalidate>
+          <h3 class="section-title">Household</h3>
+          <div class="field">
+            <label for="set-household">Name</label>
+            <input id="set-household" class="input" type="text" maxlength="60" required />
+          </div>
+          <div class="field-pair">
+            <div class="field">
+              <label for="set-slots">Connections on your plan</label>
+              <div class="stepper" data-stepper>
+                <button type="button" data-step="-1" aria-label="Fewer connections"><svg class="icon icon-sm"><use href="#i-minus" /></svg></button>
+                <input id="set-slots" class="input tabular" type="number" inputmode="numeric" min="1" max="100" required />
+                <button type="button" data-step="1" aria-label="More connections"><svg class="icon icon-sm"><use href="#i-plus" /></svg></button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="set-per-person">Devices per person</label>
+              <div class="stepper" data-stepper>
+                <button type="button" data-step="-1" aria-label="Fewer devices per person"><svg class="icon icon-sm"><use href="#i-minus" /></svg></button>
+                <input id="set-per-person" class="input tabular" type="number" inputmode="numeric" min="1" max="100" required />
+                <button type="button" data-step="1" aria-label="More devices per person"><svg class="icon icon-sm"><use href="#i-plus" /></svg></button>
+              </div>
+            </div>
+          </div>
+          <p class="hint">The per-person number is the default. Change it for one person from their name on the chart.</p>
+          <div class="form-error" role="alert" hidden></div>
+          <div class="row-end"><button type="submit" class="btn btn-line">Save household</button></div>
+        </form>
+
+        <section class="sheet-section" id="proton-settings" hidden>
+          <h3 class="section-title">Proton account <span class="tape tape-tag">Beta</span></h3>
+          <ul class="setting-list">
+            <li>
+              <div class="grow">
+                <p class="setting-name" id="proton-name">Not signed in</p>
+                <p class="setting-sub" id="proton-sub">Optional. Sign in to make keys from here instead of downloading files.</p>
+              </div>
+              <button type="button" class="btn btn-line" id="proton-connect">Sign in</button>
+              <button type="button" class="btn btn-danger-quiet" id="proton-disconnect" hidden>Sign out</button>
+            </li>
+          </ul>
+        </section>
+
+        <section class="sheet-section">
+          <h3 class="section-title">Security</h3>
+          <ul class="setting-list">
+            <li>
+              <div class="grow">
+                <p class="setting-name">Two-factor</p>
+                <p class="setting-sub" id="twofa-status">Off</p>
+              </div>
+              <button type="button" class="btn btn-line" id="twofa-on">Turn on</button>
+              <button type="button" class="btn btn-line" id="twofa-codes" hidden>New codes</button>
+              <button type="button" class="btn btn-danger-quiet" id="twofa-off" hidden>Turn off</button>
+            </li>
+            <li>
+              <div class="grow">
+                <p class="setting-name">Admin passphrase</p>
+                <p class="setting-sub">Changing it signs out every other browser.</p>
+              </div>
+              <button type="button" class="btn btn-line" id="pass-change">Change</button>
+            </li>
+            <li>
+              <div class="grow">
+                <p class="setting-name">Other browsers</p>
+                <p class="setting-sub" id="idle-note">This one locks after 30 minutes without use.</p>
+              </div>
+              <button type="button" class="btn btn-line" id="signout-others">Sign them out</button>
+            </li>
+          </ul>
+        </section>
+
+        <section class="sheet-section">
+          <h3 class="section-title">About</h3>
+          <p class="prose">Chaperone is free, open-source software you run yourself. It isn’t made by, endorsed by or affiliated with Proton AG. Proton and Proton VPN are trademarks of Proton AG.</p>
+          <p class="prose">By default it only handles WireGuard files you export. If you choose to sign in with Proton, it uses Proton’s unofficial, undocumented API, which Proton can change or block at any time. You stay responsible for your Proton account, for who you share it with, and for following <a href="https://proton.me/legal/terms" target="_blank" rel="noopener noreferrer">Proton’s terms</a>. Chaperone comes with no warranty.</p>
+        </section>
+      </div>
+    </dialog>
+
+    <dialog id="dlg-proton" class="sheet sheet-narrow" aria-labelledby="proton-title">
+      <div class="sheet-head">
+        <div>
+          <h2 class="sheet-title" id="proton-title">Sign in with Proton</h2>
+          <p class="sheet-sub" id="proton-dlg-sub">Optional, and in beta.</p>
+        </div>
+        <button type="button" class="icon-btn" data-close aria-label="Close"><svg class="icon"><use href="#i-x" /></svg></button>
+      </div>
+      <form id="proton-login" class="sheet-body" novalidate>
+        <div class="field">
+          <label for="proton-user">Proton username or email</label>
+          <input id="proton-user" class="input" type="text" maxlength="120" autocomplete="username" autocapitalize="off" spellcheck="false" required />
+        </div>
+        <div class="field">
+          <label for="proton-pass">Password</label>
+          <input id="proton-pass" class="input" type="password" autocomplete="current-password" required />
+        </div>
+        <ul class="promises">
+          <li>Your password is used once to sign in. It’s never saved.</li>
+          <li>The sign-in lives in memory. It ends when you sign out, when Chaperone restarts, or after 12 hours unused.</li>
+          <li>This uses Proton’s unofficial API. Proton may ask for a CAPTCHA, refuse, or briefly lock your account for unusual activity. Uploading files always works.</li>
+        </ul>
+        <div class="form-error" role="alert" hidden></div>
+        <div class="row-end">
+          <button type="button" class="btn btn-line" data-close>Cancel</button>
+          <button type="submit" class="btn btn-ink" id="proton-login-btn">Sign in</button>
+        </div>
+      </form>
+      <div id="proton-captcha" class="sheet-body" hidden>
+        <p class="prose">Proton wants to check you’re human. Finish the puzzle and Chaperone carries on by itself.</p>
+        <div class="captcha-frame" id="captcha-host"></div>
+        <p class="hint">If nothing loads, Proton is blocking sign-ins from this server for now. Uploading a WireGuard file still works.</p>
+        <div class="form-error" role="alert" hidden></div>
+        <div class="row-end"><button type="button" class="btn btn-line" id="captcha-back">Back</button></div>
+      </div>
+      <form id="proton-code" class="sheet-body" novalidate hidden>
+        <div class="field">
+          <label for="proton-totp">Code from your authenticator app</label>
+          <input id="proton-totp" class="input mono tabular" type="text" inputmode="numeric" maxlength="7" autocomplete="one-time-code" required />
+        </div>
+        <div class="form-error" role="alert" hidden></div>
+        <div class="row-end">
+          <button type="button" class="btn btn-line" data-close>Cancel</button>
+          <button type="submit" class="btn btn-ink" id="proton-code-btn">Continue</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="dlg-2fa" class="sheet" aria-labelledby="twofa-title">
+      <div class="sheet-head">
+        <div>
+          <h2 class="sheet-title" id="twofa-title">Turn on two-factor</h2>
+          <p class="sheet-sub" id="twofa-sub">First, your passphrase.</p>
+        </div>
+        <button type="button" class="icon-btn" data-close aria-label="Close"><svg class="icon"><use href="#i-x" /></svg></button>
+      </div>
+      <form id="twofa-step1" class="sheet-body" novalidate>
+        <div class="field">
+          <label for="twofa-pass">Admin passphrase</label>
+          <input id="twofa-pass" class="input" type="password" autocomplete="current-password" required />
+        </div>
+        <div class="form-error" role="alert" hidden></div>
+        <div class="row-end"><button type="submit" class="btn btn-ink">Next</button></div>
+      </form>
+      <form id="twofa-step2" class="sheet-body" novalidate hidden>
+        <div class="totp-grid">
+          <div class="qr"><img id="twofa-qr" alt="Authenticator setup QR code" width="170" height="170" /></div>
+          <div>
+            <p class="hint">Scan it with an authenticator app like Proton Pass, 1Password or Google Authenticator. Can’t scan? Type this key in:</p>
+            <p class="secret" id="twofa-secret"></p>
+            <div class="field field-gap">
+              <label for="twofa-code">The 6-digit code it shows</label>
+              <input id="twofa-code" class="input input-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000" required />
+            </div>
+          </div>
+        </div>
+        <div class="form-error" role="alert" hidden></div>
+        <div class="row-end"><button type="submit" class="btn btn-ink">Turn on</button></div>
+      </form>
+    </dialog>
+
+    <dialog id="dlg-codes" class="sheet" aria-labelledby="codes-title">
+      <div class="sheet-head">
+        <div>
+          <h2 class="sheet-title" id="codes-title">Save these recovery codes</h2>
+          <p class="sheet-sub">Lose your phone and each one gets you in once.</p>
+        </div>
+      </div>
+      <div class="sheet-body">
+        <div class="codes" id="codes-list"></div>
+        <div class="actions">
+          <button type="button" class="btn btn-line" id="codes-copy"><svg class="icon"><use href="#i-copy" /></svg>Copy</button>
+          <button type="button" class="btn btn-line" id="codes-download"><svg class="icon"><use href="#i-download" /></svg>Download</button>
+        </div>
+        <p class="inline-note inline-note-strong"><svg class="icon"><use href="#i-alert" /></svg><span>Put them in your password manager. You won’t see them again.</span></p>
+      </div>
+      <div class="sheet-foot"><button type="button" class="btn btn-ink" data-close>I’ve saved them</button></div>
+    </dialog>
+
+    <dialog id="dlg-2fa-verify" class="sheet sheet-narrow" aria-labelledby="verify-title">
+      <form id="verify-form" novalidate>
+        <div class="sheet-head">
+          <div>
+            <h2 class="sheet-title" id="verify-title">Turn off two-factor</h2>
+            <p class="sheet-sub" id="verify-sub">Your passphrase and a current code, please.</p>
+          </div>
+          <button type="button" class="icon-btn" data-close aria-label="Close"><svg class="icon"><use href="#i-x" /></svg></button>
+        </div>
+        <div class="sheet-body">
+          <div class="field" id="verify-pass-field">
+            <label for="verify-pass">Admin passphrase</label>
+            <input id="verify-pass" class="input" type="password" autocomplete="current-password" />
+          </div>
+          <div class="field">
+            <label for="verify-code">Authenticator or recovery code</label>
+            <input id="verify-code" class="input mono" type="text" autocomplete="one-time-code" maxlength="12" required />
+          </div>
+          <div class="form-error" role="alert" hidden></div>
+        </div>
+        <div class="sheet-foot">
+          <button type="button" class="btn btn-line" data-close>Cancel</button>
+          <button type="submit" class="btn btn-danger" id="verify-submit">Turn off</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="dlg-pass" class="sheet sheet-narrow" aria-labelledby="pass-title">
+      <form id="pass-form" novalidate>
+        <div class="sheet-head">
+          <h2 class="sheet-title" id="pass-title">Change passphrase</h2>
+          <button type="button" class="icon-btn" data-close aria-label="Close"><svg class="icon"><use href="#i-x" /></svg></button>
+        </div>
+        <div class="sheet-body">
+          <div class="field">
+            <label for="pass-current">Current passphrase</label>
+            <input id="pass-current" class="input" type="password" autocomplete="current-password" required />
+          </div>
+          <div class="field">
+            <label for="pass-next">New passphrase</label>
+            <input id="pass-next" class="input" type="password" autocomplete="new-password" minlength="12" required />
+            <span class="hint">12 or more characters. Every other browser gets signed out.</span>
+          </div>
+          <div class="field">
+            <label for="pass-next2">Type it again</label>
+            <input id="pass-next2" class="input" type="password" autocomplete="new-password" required />
+          </div>
+          <div class="form-error" role="alert" hidden></div>
+        </div>
+        <div class="sheet-foot">
+          <button type="button" class="btn btn-line" data-close>Cancel</button>
+          <button type="submit" class="btn btn-ink">Change it</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div class="toast is-hidden" id="toast" role="status" aria-live="polite"><span id="toast-text"></span></div>
+  </body>
+</html>

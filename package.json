@@ -1,0 +1,41 @@
+{
+  "name": "chaperone",
+  "version": "3.0.0",
+  "description": "Share your Proton VPN connections with your family, one device each, using the WireGuard files Proton gives you.",
+  "keywords": [
+    "proton-vpn",
+    "wireguard",
+    "vpn",
+    "family",
+    "self-hosted"
+  ],
+  "homepage": "https://github.com/kashcotton/chaperone#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kashcotton/chaperone.git"
+  },
+  "bugs": {
+    "url": "https://github.com/kashcotton/chaperone/issues"
+  },
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cookie-parser": "^1.4.7",
+    "express": "^5.1.0",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.1.0",
+    "openpgp": "^6.3.3",
+    "qrcode": "^1.5.4"
+  },
+  "license": "MIT",
+  "private": true
+}

@@ -1,0 +1,8 @@
+services:
+  chaperone:
+    container_name: chaperone
+    ports:
+      - "127.0.0.1:3080:3080"
+    environment:
+      - PUBLIC_URL=${PUBLIC_URL:-}
+      - TRUST_PROXY=${TRUST_PROXY:-false}

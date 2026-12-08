@@ -1,0 +1,17 @@
+node_modules/
+data/
+.env
+.DS_Store
+*.log
+.claude/
+.impeccable/
+.pre-redesign/
+PRODUCT.md
+DESIGN.md
+*-data/
+*.db
+*.db-shm
+*.db-wal
+vault.key
+.vscode/
+.idea/

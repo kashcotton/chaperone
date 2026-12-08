@@ -1,0 +1,37 @@
+services:
+  chaperone:
+    build: .
+    restart: unless-stopped
+    expose:
+      - "3080"
+    environment:
+      - SERVICE_URL_CHAPERONE_3080
+      - PUBLIC_URL=${SERVICE_URL_CHAPERONE:-}
+      - TRUST_PROXY=${TRUST_PROXY:-true}
+      - VAULT_KEY=${VAULT_KEY:-}
+      - SETUP_CODE=${SETUP_CODE:-}
+      - DEFAULT_MAX_SLOTS=${DEFAULT_MAX_SLOTS:-10}
+      - DEFAULT_DEVICES_PER_PERSON=${DEFAULT_DEVICES_PER_PERSON:-1}
+      - SESSION_IDLE_MINUTES=${SESSION_IDLE_MINUTES:-30}
+      - SESSION_TTL_HOURS=${SESSION_TTL_HOURS:-12}
+      - PROTON_SIGN_IN=${PROTON_SIGN_IN:-false}
+      - PROTON_SESSION_HOURS=${PROTON_SESSION_HOURS:-12}
+      - PROTON_APP_VERSION=${PROTON_APP_VERSION:-}
+    volumes:
+      - chaperone-data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3080/api/health"]
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
+
+volumes:
+  chaperone-data:
